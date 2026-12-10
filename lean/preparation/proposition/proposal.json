@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be an indeterminate. A source matrix is a function $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$ satisfying\n$$\n\\begin{aligned}\nT(n,k)&=0 && (n<k),\\\\\nT(n,n)&=n+1,\\\\\nT(n,k)&=\\sum_{j=k}^{n-1}T(n-1,j)T(j,k) && (k<n).\n\\end{aligned}\n$$",
+      "id": "matrix-domain-and-boundaries",
+      "lean_fragment": "  let IsSourceTriangle (T : ℕ → ℕ → ℤ) : Prop :=\n    (∀ n k, n < k → T n k = 0) ∧\n    (∀ n, T n n = (n : ℤ) + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)&=\\sum_{j=k}^{n-1}T(n-1,j)T(j,k) && (k<n).",
+      "id": "matrix-square-recurrence",
+      "lean_fragment": "    (∀ n k, k < n → T n k = ∑ j ∈ Finset.Ico k n, T (n - 1) j * T j k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A source polynomial table is a function $P\\colon\\mathbb{N}\\times\\mathbb{Z}\\to\\mathbb{Z}[X]$ satisfying\n$$\n\\begin{aligned}\nP(a,a)&=X^a,\\\\\nP(a,0)&=1,\\\\\nP(a,b)&=0 && (b<0\\ \\text{or}\\ b>a),\\\\\nP(a,b)&=P(a,b-1)+(b+1)P(a-1,b) && (0<b<a).\n\\end{aligned}\n$$",
+      "id": "polynomial-domain-and-boundaries",
+      "lean_fragment": "  let IsSourcePolynomialTable (P : ℕ → ℤ → Polynomial ℤ) : Prop :=\n    (∀ n, P n (n : ℤ) = X ^ n) ∧\n    (∀ n, P n 0 = 1) ∧\n    (∀ (n : ℕ) (k : ℤ), k < 0 ∨ (n : ℤ) < k → P n k = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(a,b)&=P(a,b-1)+(b+1)P(a-1,b) && (0<b<a).",
+      "id": "polynomial-interior-recurrence",
+      "lean_fragment": "    (∀ (n : ℕ) (k : ℤ), 0 < k → k < (n : ℤ) →\n      P n k = P n (k - 1) + C (k + 1) * P (n - 1) k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that both source tables exist",
+      "id": "existence-of-both-tables",
+      "lean_fragment": "  (∃ T, IsSourceTriangle T) ∧\n  (∃ P, IsSourcePolynomialTable P) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that both source tables exist and that for every such pair $T,P$ and every $n\\in\\mathbb{N}$,\n$$\n\\sum_{k=0}^{n}T(n,k)X^k=P(n+1,n).\n$$",
+      "id": "universal-row-polynomial-identity",
+      "lean_fragment": "  ∀ (T : ℕ → ℕ → ℤ) (P : ℕ → ℤ → Polynomial ℤ),\n    IsSourceTriangle T → IsSourcePolynomialTable P → ∀ n : ℕ,\n      (∑ k ∈ Finset.range (n + 1), C (T n k) * X ^ k) = P (n + 1) (n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural numbers include zero. Rows and matrix columns are indexed from zero, and the row polynomial uses the entry at column $k$ as the coefficient of $X^k$. Multiplication by the integer $b+1$ in the polynomial recurrence takes place in $\\mathbb{Z}[X]$. At $(a,b)=(0,0)$ the diagonal and zeroth-column rules agree because $X^0=1$.",
+      "id": "coefficient-and-origin-conventions",
+      "lean_fragment": "  let IsSourcePolynomialTable (P : ℕ → ℤ → Polynomial ℤ) : Prop :=\n    (∀ n, P n (n : ℤ) = X ^ n) ∧\n    (∀ n, P n 0 = 1) ∧\n    (∀ (n : ℕ) (k : ℤ), k < 0 ∨ (n : ℤ) < k → P n k = 0) ∧\n    (∀ (n : ℕ) (k : ℤ), 0 < k → k < (n : ℤ) →\n      P n k = P n (k - 1) + C (k + 1) * P (n - 1) k)\n  (∃ T, IsSourceTriangle T) ∧\n  (∃ P, IsSourcePolynomialTable P) ∧\n  ∀ (T : ℕ → ℕ → ℤ) (P : ℕ → ℤ → Polynomial ℤ),\n    IsSourceTriangle T → IsSourcePolynomialTable P → ∀ n : ℕ,\n      (∑ k ∈ Finset.range (n + 1), C (T n k) * X ^ k) = P (n + 1) (n : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3335f990efde76511a295ddbb3790807e6b0032a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target requires an admissible matrix and an admissible polynomial table to exist. It asks for the coefficient identity for every pair obeying the source rules and every natural row, including the zeroth.",
+      "credit": "Paul D. Hanna introduced the matrix in 2004. Mikhail Kurkov proposed the row identity on July 3, 2026. The OEIS entry cites Fedor Petrov for background on scalar inversion. Trureturing’s Blueprint Theorem 1.4 records the subsequent complete proof.",
+      "motivation": "The conjecture asks whether two different recurrences encode the same polynomials. One recurrence uses multiplication of a lower triangular integer matrix. The other combines the preceding column with a weighted entry from the preceding row.",
+      "statement": "Let $X$ be an indeterminate. A source matrix is a function $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$ satisfying\n$$\n\\begin{aligned}\nT(n,k)&=0 && (n<k),\\\\\nT(n,n)&=n+1,\\\\\nT(n,k)&=\\sum_{j=k}^{n-1}T(n-1,j)T(j,k) && (k<n).\n\\end{aligned}\n$$\n\nA source polynomial table is a function $P\\colon\\mathbb{N}\\times\\mathbb{Z}\\to\\mathbb{Z}[X]$ satisfying\n$$\n\\begin{aligned}\nP(a,a)&=X^a,\\\\\nP(a,0)&=1,\\\\\nP(a,b)&=0 && (b<0\\ \\text{or}\\ b>a),\\\\\nP(a,b)&=P(a,b-1)+(b+1)P(a-1,b) && (0<b<a).\n\\end{aligned}\n$$\n\nProve that both source tables exist and that for every such pair $T,P$ and every $n\\in\\mathbb{N}$,\n$$\n\\sum_{k=0}^{n}T(n,k)X^k=P(n+1,n).\n$$",
+      "title": "Kurkov’s row-polynomial conjecture for OEIS A102086"
+    },
+    "zh": {
+      "contribution": "冻结命题明确要求符合原规则的矩阵和多项式表各自存在，并断言任取一对这样的表，按列顺序读取系数后，每一自然数行都满足原条目的多项式恒等式。范围包含第零行。",
+      "credit": "Paul D. Hanna 于 2004 年引入该矩阵，Mikhail Kurkov 于 2026 年 7 月 3 日提出行恒等式。OEIS 引用了 Fedor Petrov 关于标量反演的背景工作。后续完整证明见 Trureturing 的 Blueprint 定理 1.4。",
+      "motivation": "这个猜想问两种递推是否给出同一组多项式。第一种递推使用整数下三角矩阵的平方。第二种递推把本行前一列与上一行同列的加权表项相加。",
+      "statement": "设 $X$ 为不定元。称函数 $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$ 为原条目所定义的矩阵，若它满足\n$$\n\\begin{aligned}\nT(n,k)&=0 && (n<k),\\\\\nT(n,n)&=n+1,\\\\\nT(n,k)&=\\sum_{j=k}^{n-1}T(n-1,j)T(j,k) && (k<n).\n\\end{aligned}\n$$\n\n称函数 $P\\colon\\mathbb{N}\\times\\mathbb{Z}\\to\\mathbb{Z}[X]$ 为原条目所定义的多项式表，若它满足\n$$\n\\begin{aligned}\nP(a,a)&=X^a,\\\\\nP(a,0)&=1,\\\\\nP(a,b)&=0 && (b<0\\ \\text{或}\\ b>a),\\\\\nP(a,b)&=P(a,b-1)+(b+1)P(a-1,b) && (0<b<a).\n\\end{aligned}\n$$\n\n证明这样的矩阵和多项式表都存在，并且对任意满足上述条件的 $T,P$ 及每个 $n\\in\\mathbb{N}$，均有\n$$\n\\sum_{k=0}^{n}T(n,k)X^k=P(n+1,n).\n$$",
+      "title": "Kurkov 关于 OEIS A102086 的行多项式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-220958-4705-KurkovA102086RowPolynomialIdentity",
+  "review_scope": {
+    "boundary_cases": "The natural indices begin at zero. The polynomial origin satisfies both boundary assignments. The strict recurrence inequalities only use a preceding row when that row exists.",
+    "correspondence": {
+      "conclusion": "For every source pair and every natural row, the sum of matrix entries multiplied by the corresponding powers equals the next-row polynomial-table entry in the column indexed by the original row.",
+      "correspondence": "The target uses a half-open interval for the square recurrence, an integer embedding for polynomial coefficients, and a finite range containing every column through the diagonal.",
+      "definitions": "The target uses an integer lower triangular matrix and a table of integer polynomials with a natural row index and a signed integer column index.",
+      "hypotheses": "The matrix is defined by the diagonal, triangular zero values and matrix-square recurrence. The polynomial table obeys the monomial diagonal, zeroth column, exterior zero values and weighted interior recurrence.",
+      "reviewer": "site-review-4KCC6GODDlslwCjUNxCpfZ0I7jTY-s0tXd4U-UDYU1w",
+      "scope": "The target covers the whole externally posed row identity together with the existence of its defining tables. The first-column identity and column generating functions are companion formulas.",
+      "source_statement": "OEIS A102086 version 19 gives Hanna’s matrix in the NAME field and Kurkov’s row-polynomial conjecture in the FORMULA field, with offset zero and row examples."
+    },
+    "dependencies": "The external source is OEIS A102086 version 19. Mathlib supplies polynomial and finite-sum notation. The pinned Trureturing proof is an independently cited solution to the target.",
+    "domains": "The matrix uses natural indices and integer values. The polynomial table uses natural rows, signed columns and integer polynomial values.",
+    "nonvacuity": "The matrix and polynomial witnesses are two explicit conjuncts. The final conjunct concerns every pair obeying their full predicates.",
+    "preparer": "site-publication-3335f990efde76511a295ddbb3790807e6b0032a",
+    "reviewer": "site-review-4KCC6GODDlslwCjUNxCpfZ0I7jTY-s0tXd4U-UDYU1w",
+    "source_sha256": "7036924b8495c05d4a45706b14aabdb62a143ad9460d4572aa0b4d41b8425aa9",
+    "target_digest": "12e3e32844154b56528da461c1e3f3a6481c109bd03174a28dcb7afff17d9145"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov",
+      "Paul D. Hanna"
+    ],
+    "locator": "A102086, version 19, NAME (line 5), conjecture in FORMULA (line 10), OFFSET and AUTHOR (lines 39–40)",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov proposed the identity on July 3, 2026, for the triangle Paul D. Hanna introduced on December 29, 2004. Fedor Petrov provided scalar inversion background. The fixed Trureturing development gives a complete Lean proof using a linear operator on polynomials.",
+    "revision": "3335f990efde76511a295ddbb3790807e6b0032a",
+    "sha256": "7036924b8495c05d4a45706b14aabdb62a143ad9460d4572aa0b4d41b8425aa9"
+  },
+  "source_digest": "7036924b8495c05d4a45706b14aabdb62a143ad9460d4572aa0b4d41b8425aa9",
+  "sources": {
+    "README.md": {
+      "sha256": "7036924b8495c05d4a45706b14aabdb62a143ad9460d4572aa0b4d41b8425aa9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.BigOperators\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Tactic.NormNum\n\nopen Polynomial\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let IsSourceTriangle (T : ℕ → ℕ → ℤ) : Prop :=\n    (∀ n k, n < k → T n k = 0) ∧\n    (∀ n, T n n = (n : ℤ) + 1) ∧\n    (∀ n k, k < n → T n k = ∑ j ∈ Finset.Ico k n, T (n - 1) j * T j k)\n  let IsSourcePolynomialTable (P : ℕ → ℤ → Polynomial ℤ) : Prop :=\n    (∀ n, P n (n : ℤ) = X ^ n) ∧\n    (∀ n, P n 0 = 1) ∧\n    (∀ (n : ℕ) (k : ℤ), k < 0 ∨ (n : ℤ) < k → P n k = 0) ∧\n    (∀ (n : ℕ) (k : ℤ), 0 < k → k < (n : ℤ) →\n      P n k = P n (k - 1) + C (k + 1) * P (n - 1) k)\n  (∃ T, IsSourceTriangle T) ∧\n  (∃ P, IsSourcePolynomialTable P) ∧\n  ∀ (T : ℕ → ℕ → ℤ) (P : ℕ → ℤ → Polynomial ℤ),\n    IsSourceTriangle T → IsSourcePolynomialTable P → ∀ n : ℕ,\n      (∑ k ∈ Finset.range (n + 1), C (T n k) * X ^ k) = P (n + 1) (n : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "12e3e32844154b56528da461c1e3f3a6481c109bd03174a28dcb7afff17d9145"
+  },
+  "target_id": "proposition"
+}
