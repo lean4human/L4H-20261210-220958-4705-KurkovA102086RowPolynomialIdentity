@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-220958-4705-KurkovA102086RowPolynomialIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ be an indeterminate. A source matrix is a function $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$ satisfying\n$$\n\\begin{aligned}\nT(n,k)&=0 && (n<k),\\\\\nT(n,n)&=n+1,\\\\\nT(n,k)&=\\sum_{j=k}^{n-1}T(n-1,j)T(j,k) && (k<n).\n\\end{aligned}\n$$\n\nA source polynomial table is a function $P\\colon\\mathbb{N}\\times\\mathbb{Z}\\to\\mathbb{Z}[X]$ satisfying\n$$\n\\begin{aligned}\nP(a,a)&=X^a,\\\\\nP(a,0)&=1,\\\\\nP(a,b)&=0 && (b<0\\ \\text{or}\\ b>a),\\\\\nP(a,b)&=P(a,b-1)+(b+1)P(a-1,b) && (0<b<a).\n\\end{aligned}\n$$\n\nProve that both source tables exist and that for every such pair $T,P$ and every $n\\in\\mathbb{N}$,\n$$\n\\sum_{k=0}^{n}T(n,k)X^k=P(n+1,n).\n$$",
+          "title": "Kurkov’s row-polynomial conjecture for OEIS A102086",
+          "value": "The identity connects a matrix-square recurrence with a polynomial-table recurrence and includes existence of both tables and every row from zero onward."
+        },
+        "zh": {
+          "statement": "设 $X$ 为不定元。称函数 $T\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{Z}$ 为原条目所定义的矩阵，若它满足\n$$\n\\begin{aligned}\nT(n,k)&=0 && (n<k),\\\\\nT(n,n)&=n+1,\\\\\nT(n,k)&=\\sum_{j=k}^{n-1}T(n-1,j)T(j,k) && (k<n).\n\\end{aligned}\n$$\n\n称函数 $P\\colon\\mathbb{N}\\times\\mathbb{Z}\\to\\mathbb{Z}[X]$ 为原条目所定义的多项式表，若它满足\n$$\n\\begin{aligned}\nP(a,a)&=X^a,\\\\\nP(a,0)&=1,\\\\\nP(a,b)&=0 && (b<0\\ \\text{或}\\ b>a),\\\\\nP(a,b)&=P(a,b-1)+(b+1)P(a-1,b) && (0<b<a).\n\\end{aligned}\n$$\n\n证明这样的矩阵和多项式表都存在，并且对任意满足上述条件的 $T,P$ 及每个 $n\\in\\mathbb{N}$，均有\n$$\n\\sum_{k=0}^{n}T(n,k)X^k=P(n+1,n).\n$$",
+          "title": "Kurkov 关于 OEIS A102086 的行多项式猜想",
+          "value": "该恒等式将矩阵平方递推与多项式表递推联系起来，涵盖两张表的存在性和从第零行开始的所有行。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov",
+          "Paul D. Hanna"
+        ],
+        "locator": "A102086, version 19, NAME (line 5), conjecture in FORMULA (line 10), OFFSET and AUTHOR (lines 39–40)",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov proposed the identity on July 3, 2026, for the triangle Paul D. Hanna introduced on December 29, 2004. Fedor Petrov provided scalar inversion background. The fixed Trureturing development gives a complete Lean proof using a linear operator on polynomials.",
+        "revision": "3335f990efde76511a295ddbb3790807e6b0032a",
+        "sha256": "7036924b8495c05d4a45706b14aabdb62a143ad9460d4572aa0b4d41b8425aa9"
+      },
+      "state": "preparing",
+      "target_digest": "12e3e32844154b56528da461c1e3f3a6481c109bd03174a28dcb7afff17d9145"
+    }
+  }
 }
