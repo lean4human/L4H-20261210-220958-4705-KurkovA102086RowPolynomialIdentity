@@ -24,6 +24,30 @@
           "value": "该恒等式将矩阵平方递推与多项式表递推联系起来，涵盖两张表的存在性和从第零行开始的所有行。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural indices begin at zero. The polynomial origin satisfies both boundary assignments. The strict recurrence inequalities only use a preceding row when that row exists.",
+        "correspondence": {
+          "conclusion": "For every source pair and every natural row, the sum of matrix entries multiplied by the corresponding powers equals the next-row polynomial-table entry in the column indexed by the original row.",
+          "correspondence": "The target uses a half-open interval for the square recurrence, an integer embedding for polynomial coefficients, and a finite range containing every column through the diagonal.",
+          "definitions": "The target uses an integer lower triangular matrix and a table of integer polynomials with a natural row index and a signed integer column index.",
+          "hypotheses": "The matrix is defined by the diagonal, triangular zero values and matrix-square recurrence. The polynomial table obeys the monomial diagonal, zeroth column, exterior zero values and weighted interior recurrence.",
+          "reviewer": "site-review-4KCC6GODDlslwCjUNxCpfZ0I7jTY-s0tXd4U-UDYU1w",
+          "scope": "The target covers the whole externally posed row identity together with the existence of its defining tables. The first-column identity and column generating functions are companion formulas.",
+          "source_statement": "OEIS A102086 version 19 gives Hanna’s matrix in the NAME field and Kurkov’s row-polynomial conjecture in the FORMULA field, with offset zero and row examples."
+        },
+        "dependencies": "The external source is OEIS A102086 version 19. Mathlib supplies polynomial and finite-sum notation. The pinned Trureturing proof is an independently cited solution to the target.",
+        "domains": "The matrix uses natural indices and integer values. The polynomial table uses natural rows, signed columns and integer polynomial values.",
+        "evidence": {
+          "audit_sha256": "ee2435e5d3f9f4d40ad795d20049b252aaca748e3b3b6e21b42ec21d1eb2fd2e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3fd59268d8bfea2291ad34693e42d3971933bc70287dff69bfbae1f0ec27f6ef"
+        },
+        "nonvacuity": "The matrix and polynomial witnesses are two explicit conjuncts. The final conjunct concerns every pair obeying their full predicates.",
+        "preparer": "site-publication-3335f990efde76511a295ddbb3790807e6b0032a",
+        "reviewer": "site-review-4KCC6GODDlslwCjUNxCpfZ0I7jTY-s0tXd4U-UDYU1w",
+        "source_sha256": "7036924b8495c05d4a45706b14aabdb62a143ad9460d4572aa0b4d41b8425aa9",
+        "target_digest": "12e3e32844154b56528da461c1e3f3a6481c109bd03174a28dcb7afff17d9145"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov",
@@ -35,7 +59,7 @@
         "revision": "3335f990efde76511a295ddbb3790807e6b0032a",
         "sha256": "7036924b8495c05d4a45706b14aabdb62a143ad9460d4572aa0b4d41b8425aa9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "12e3e32844154b56528da461c1e3f3a6481c109bd03174a28dcb7afff17d9145"
     }
   }
