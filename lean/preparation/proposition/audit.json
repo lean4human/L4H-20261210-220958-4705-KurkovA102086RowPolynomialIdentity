@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At row zero, the diagonal entry is one and every positive column lies above the diagonal.",
+      "clause": "matrix-domain-and-boundaries",
+      "conclusion": "The first rule assigns zero above the diagonal and the second assigns the integer row number plus one on the diagonal.",
+      "definitions": "The matrix is a function of two natural indices with integer values, as prescribed by the triangular array in the source.",
+      "dependencies": "The NAME field gives triangularity and the diagonal rule. The examples and offset also identify the zeroth row.",
+      "hypotheses": "The zero rule takes the comparison of a row strictly smaller than its column. The diagonal applies at coincident indices.",
+      "nonvacuity": "The separate existence conjunct requires an actual matrix obeying these boundary rules and the square recurrence.",
+      "quantifiers": "The upper-triangle rule quantifies over every natural row and column, and the diagonal rule over every natural row.",
+      "scope_and_credit": "Paul D. Hanna introduced the matrix. These are its original conventions as used in Kurkov’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality forces a positive row. At the first possible row, the summation has exactly one term.",
+      "clause": "matrix-square-recurrence",
+      "conclusion": "The half-open interval in Lean sums the matrix products from the column index through the preceding row index, inclusively.",
+      "definitions": "The product entry uses the preceding matrix row in the first factor and the original column in the second factor.",
+      "dependencies": "The OEIS NAME is the defining source. Its matrix product expands by the triangular zero rules for the factors.",
+      "hypotheses": "Lower triangularity makes factors vanish for intermediate indices below the column or above the preceding row.",
+      "nonvacuity": "The matrix existence conjunct requires a witness satisfying the recurrence at every eligible entry.",
+      "quantifiers": "The matrix-square rule covers every pair of natural indices with the column strictly smaller than the row.",
+      "scope_and_credit": "The recurrence belongs to Hanna’s original matrix, which is the input to Kurkov’s row-polynomial conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the origin the monomial has exponent zero, so the diagonal and zeroth-column assignments agree.",
+      "clause": "polynomial-domain-and-boundaries",
+      "conclusion": "The diagonal is the monomial with exponent equal to the row, the zeroth column is one, and both exterior regions are zero.",
+      "definitions": "The table returns polynomials with integer coefficients, and the exponent on the diagonal is the natural row number.",
+      "dependencies": "These domains and boundary values come from Kurkov’s FORMULA, which explicitly specifies the negative exterior.",
+      "hypotheses": "The exterior rule applies if the column is negative or is strictly larger than the row after its integer coercion.",
+      "nonvacuity": "The frozen existential conjunct requires a polynomial table satisfying all three boundary rules and the interior recurrence.",
+      "quantifiers": "Every natural row has a diagonal and zeroth-column prescription. The exterior rule covers every signed integer column.",
+      "scope_and_credit": "The boundary prescriptions are part of Mikhail Kurkov’s original table for the conjecture in the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule first applies at row two and column one. Column zero and the diagonal are governed by their own prescriptions.",
+      "clause": "polynomial-interior-recurrence",
+      "conclusion": "The table entry equals the preceding column of its own row plus the preceding row’s entry in the same column multiplied by the stated weight.",
+      "definitions": "The constant-polynomial embedding sends the integer column number plus one into the ring of integer polynomials.",
+      "dependencies": "The weight, both preceding indices, and the two bounds are given in the FORMULA entry credited to Kurkov.",
+      "hypotheses": "The two strict comparisons make the current column an interior index and ensure the natural row has a predecessor.",
+      "nonvacuity": "Recursion can use the row plus column on the nonnegative region since either the column or the row decreases in each interior term.",
+      "quantifiers": "For every natural row and integer column, the interior rule applies if the column is positive and strictly below the row.",
+      "scope_and_credit": "Changing the source index letters to the ones used for the displayed polynomial table preserves each argument position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both witnesses must respect row zero, including the matrix diagonal one and the coincident prescriptions for the polynomial table.",
+      "clause": "existence-of-both-tables",
+      "conclusion": "There is a matrix satisfying the NAME rule and a polynomial table satisfying the FORMULA rules.",
+      "definitions": "Each witness must satisfy the full predicate for that table, including all its recurrence and boundary rules.",
+      "dependencies": "The matrix recurrence refers to earlier rows. Polynomial interior terms decrease the sum of row and column, with the exterior fixed by the source.",
+      "hypotheses": "Both existence obligations are unconditional parts of the proposition and are supplied independently of the arbitrary pair.",
+      "nonvacuity": "The source treats both recursively specified tables as defined objects. The frozen existence conjuncts make that obligation explicit.",
+      "quantifiers": "The first two conjuncts quantify existentially over a matrix and a polynomial table of their respective types.",
+      "scope_and_credit": "Explicit existence expresses the intended availability of Hanna’s matrix and Kurkov’s polynomial table for the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite range includes both the zeroth and diagonal columns. At row zero the equality compares two entries equal to one.",
+      "clause": "universal-row-polynomial-identity",
+      "conclusion": "The sum over the columns from zero through the row number equals the entry in the next polynomial-table row and the current column.",
+      "definitions": "The row polynomial injects each matrix entry as a constant polynomial and weights it by the indeterminate raised to that column number.",
+      "dependencies": "The row order and offset follow the OEIS NAME and examples. The right-hand table indices are those in the FORMULA conjecture.",
+      "hypotheses": "The matrix and table predicates are the two premises for each quantified pair and retain the source domains and recurrences.",
+      "nonvacuity": "The preceding two existential conjuncts ensure the universal assertion has admissible pairs of inputs.",
+      "quantifiers": "The identity quantifies over every integer source matrix, every source polynomial table and every natural row, including zero.",
+      "scope_and_credit": "Kurkov’s conjecture is the full equality of row polynomials. Blueprint Theorem 1.4 records Trureturing’s subsequent proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative polynomial columns have value zero, and the diagonal monomial and zeroth-column value agree where their domains overlap.",
+      "clause": "coefficient-and-origin-conventions",
+      "conclusion": "The first coefficient is the constant coefficient. At the polynomial-table origin the diagonal and zeroth-column values both equal one.",
+      "definitions": "An entry in a matrix column gives the coefficient of that same power, and the polynomial weight is an integer embedded as a constant.",
+      "dependencies": "The OEIS offset starts the array at zero and the first displayed row contains one. The polynomial boundary values come from the FORMULA conjecture.",
+      "hypotheses": "The polynomial recurrence uses the integer coefficient ring and the matrix and row-sum indices start at zero.",
+      "nonvacuity": "The agreement of the two origin prescriptions makes them consistent requirements on the same witness table.",
+      "quantifiers": "The indexing conventions apply to all natural matrix rows and columns, and the shared polynomial boundary concerns the origin.",
+      "scope_and_credit": "The frozen text spells out the coefficient and origin conventions for Hanna’s triangle and Kurkov’s identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3fd59268d8bfea2291ad34693e42d3971933bc70287dff69bfbae1f0ec27f6ef",
+  "repository": "lean4human/L4H-20261210-220958-4705-KurkovA102086RowPolynomialIdentity",
+  "reviewer_operation": "site-review-4KCC6GODDlslwCjUNxCpfZ0I7jTY-s0tXd4U-UDYU1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The version 19 OEIS entry fixes the defining matrix in NAME and asks for the full row identity in Kurkov’s FORMULA conjecture. The seven anchored clauses cover the domains and boundaries of both tables, both recurrences, the existence of both recursively specified objects, and the equality for every admissible pair and all natural rows. The offset and examples fix row zero and the coefficient order. The companion formulas, examples, code and sequence links add no independent conjecture to this entry.",
+  "source_digest": "7036924b8495c05d4a45706b14aabdb62a143ad9460d4572aa0b4d41b8425aa9",
+  "target_id": "proposition"
+}
